@@ -46,9 +46,19 @@ GuestGen-project/
 
 ## Installation
 
-Model weights (`*.pth`, `*.pt`) are stored with Git LFS: install
-[git-lfs](https://git-lfs.com) before cloning, or run `git lfs pull` inside the
-clone if `src/fragment_growth/weights/TAPM.pth` is still a pointer file.
+Model weights (`models/checkpoints/guestgen_step_5000.pt`,
+`src/fragment_growth/weights/GPPM.pth`, `TAPM.pth`) and the 40-entry training
+LMDB subset (`examples/training_lmdb_subset/data.mdb`) are not stored in this
+repository. Download the Zenodo archive
+(https://zenodo.org/records/25083199), unpack it, then link or copy the assets
+into the repository:
+
+```bash
+export ZENODO_DATA_DIR=/path/to/unpacked_zenodo_archive
+bash scripts/fetch_zenodo_assets.sh        # symlink by default; pass "copy" to copy
+```
+
+See `.env.example` for all supported environment variables.
 
 Two conda environments are required and must stay separate (see
 `environment/README.md` for details):
@@ -94,8 +104,10 @@ LMDB entries (7 pairs rejected by the validation rules).
 ## Quick start: the bundled examples
 
 The `examples/` directory contains small self-contained inputs (4 training
-pairs, a 40-entry LMDB subset, two host/guest ED cases (`bezcoa`, `levpuz`) and one initial core)
-so that every stage can be exercised without the full dataset:
+pairs, two host/guest ED cases (`bezcoa`, `levpuz`) and one initial core); the
+40-entry LMDB subset is fetched from Zenodo via `scripts/fetch_zenodo_assets.sh`
+(see Installation), so that every stage can be exercised without the full
+dataset:
 
 ```bash
 bash scripts/00_check_environment.sh              # verify environments and assets
@@ -137,7 +149,7 @@ raise the limits; the LMDB stage is then invoked on the resulting
 ### 2. ED-VAE training
 
 ```bash
-bash scripts/02_train_edvae.sh --smoke                          # 5 steps, bundled subset
+bash scripts/02_train_edvae.sh --smoke                          # 5 steps, Zenodo LMDB subset
 bash scripts/02_train_edvae.sh --full --data-dir /path/to/lmdb  # full protocol, full set
 ```
 

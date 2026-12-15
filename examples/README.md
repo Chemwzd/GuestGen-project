@@ -9,7 +9,7 @@ example runs write to `runs/examples/` and never modify these inputs.
 |---|---|
 | `training_source/experimental/` | 4 host/guest complex pairs (`<base>_1.mol` / `<base>_2.mol`) for the augmentation example |
 | `training_source/virtual/` | 2 additional pairs (virtual complexes) |
-| `training_lmdb_subset/` | 40-entry LMDB subset of the full training set, used by the training example |
+| `training_lmdb_subset/` | 40-entry LMDB subset of the full training set, used by the training example; `data.mdb` is not included in the repository, fetch it from Zenodo with `scripts/fetch_zenodo_assets.sh` |
 | `training_preprocessed/` | one precomputed `processed_48/<base>_<aug>/property_aligned.pkl` sample for the LMDB-building example |
 | `host_mol/` | host MOL files (`bezcoa` and `levpuz` bundled example cases) |
 | `host_ed/` | precomputed host ED grids (48^3, `<case>/property_aligned.pkl`) for `bezcoa` and `levpuz` |
@@ -27,7 +27,7 @@ programs.
 # 1. preprocessing: augmentation + one xTB/Multiwfn ED pair + LMDB build
 bash examples/run_examples.sh data
 
-# 2. ED-VAE smoke training on the bundled LMDB subset (5 steps)
+# 2. ED-VAE smoke training on the Zenodo LMDB subset (5 steps)
 bash examples/run_examples.sh train
 
 # 3. guest ED inference with the released checkpoint (seed 42)
